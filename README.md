@@ -10,17 +10,16 @@ This repo uses [Talos Linux](https://www.talos.dev/) and [Flux](https://fluxcd.i
 > [!NOTE]
 > For an in-depth write-up of my current homelab hardware, check out my [blog at **fhoekstra.eu**](https://fhoekstra.eu/posts/the-kube-the-smallest-enterprise-home-lab/)
 
-
 <img width="4640" height="3472" alt="3_kubes_finished" src="https://github.com/user-attachments/assets/61a5f19d-5e53-44cb-84ee-7eaed92830e9" />
 
 <br/>
 
-| Role | Model | CPU | RAM | SSD |
-| ------------- | ------------- | -------------- | -------------- |-------|
-| K8s controlplane, k8s workloads | `kube` (Rock 5B+) | RK3588 (4x A76 + 4x A55) | 24GB LPDDR5 | 32GB microSD for read-only root and boot, PLP SSDs for [Talos](./kubernetes/bootstrap/talos/topf.yaml) and [Ceph](./kubernetes/apps/rook-ceph/rook-ceph/cluster/helmrelease.yaml#L97) |
-| K8s controlplane, k8s workloads | `kube` (Rock 5B+) | RK3588 (4x A76 + 4x A55) | 24GB LPDDR5 | 32GB microSD for read-only root and boot, PLP SSDs for [Talos](./kubernetes/bootstrap/talos/topf.yaml) and [Ceph](./kubernetes/apps/rook-ceph/rook-ceph/cluster/helmrelease.yaml#L97) |
-| K8s controlplane, k8s workloads | `kube` (Rock 5B+) | RK3588 (4x A76 + 4x A55) | 24GB LPDDR5 | 32GB microSD for read-only root and boot, PLP SSDs for [Talos](./kubernetes/bootstrap/talos/topf.yaml) and [Ceph](./kubernetes/apps/rook-ceph/rook-ceph/cluster/helmrelease.yaml#L97) |
-| Cluster-external NFS (backups) | Raspberry Pi 4B |  | 8GB | 400GB SATA-via-USB3 Intel DC S3600 |
+| Role                            | Model             | CPU                      | RAM         | SSD                                                                                                                                                                                              |
+| ------------------------------- | ----------------- | ------------------------ | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| K8s controlplane, k8s workloads | `kube` (Rock 5B+) | RK3588 (4x A76 + 4x A55) | 24GB LPDDR5 | 32GB microSD for read-only root and boot, PLP SSDs for [Talos](./kubernetes/bootstrap/talos/kubernetes/topf.yaml) and [Ceph](./kubernetes/apps/rook-ceph/rook-ceph/cluster/helmrelease.yaml#L97) |
+| K8s controlplane, k8s workloads | `kube` (Rock 5B+) | RK3588 (4x A76 + 4x A55) | 24GB LPDDR5 | 32GB microSD for read-only root and boot, PLP SSDs for [Talos](./kubernetes/bootstrap/talos/kubernetes/topf.yaml) and [Ceph](./kubernetes/apps/rook-ceph/rook-ceph/cluster/helmrelease.yaml#L97) |
+| K8s controlplane, k8s workloads | `kube` (Rock 5B+) | RK3588 (4x A76 + 4x A55) | 24GB LPDDR5 | 32GB microSD for read-only root and boot, PLP SSDs for [Talos](./kubernetes/bootstrap/talos/kubernetes/topf.yaml) and [Ceph](./kubernetes/apps/rook-ceph/rook-ceph/cluster/helmrelease.yaml#L97) |
+| Cluster-external NFS (backups)  | Raspberry Pi 4B   |                          | 8GB         | 400GB SATA-via-USB3 Intel DC S3600                                                                                                                                                               |
 
 # Infra
 
@@ -40,6 +39,7 @@ This repo uses [Talos Linux](https://www.talos.dev/) and [Flux](https://fluxcd.i
   - Grafana
 
 # Apps
+
 - Karakeep bookmark manager and RSS reader
 - FoundryVTT with an integrated SFTPGo container for remote filesystem access for the game admin, both protected by Authelia
 - OwnCloud Instant Scale (OCIS) for cloudnative filebrowser/sharing
@@ -69,4 +69,3 @@ Then bootstrap the apps with helmfile and watch the operators (flux and volsync)
 `task bootstrap:apps`
 
 The only app that may need some manual intervention after that is Tailscale, if the token has expired.
-
