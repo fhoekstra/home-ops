@@ -2,8 +2,7 @@
 _.python.venv = { path = "{{config_root}}/.venv", create = true }
 KUBECONFIG = "{{config_root}}/kubeconfig"
 SOPS_AGE_KEY_FILE = "{{config_root}}/age-pq.key"
-TALOSCONFIG = "{{config_root}}/kubernetes/bootstrap/talos/clusterconfig/talosconfig"
-TALOS_DIR = "{{config_root}}/kubernetes/bootstrap/talos"
+TALOSCONFIG = "{{config_root}}/kubernetes/bootstrap/talos/kubernetes/talosconfig"
 
 [tasks.deps]
 description = "Install dependencies"
