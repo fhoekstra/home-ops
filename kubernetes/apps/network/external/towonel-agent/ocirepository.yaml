@@ -10,6 +10,6 @@ spec:
     mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
     operation: copy
   ref:
-    tag: 1.15.1
-    digest: sha256:e1b4d8cb87c60eccdc25b2af6b862cffa5b50df1ea6700c50d724483514594ae
+    tag: 1.16.0
+    digest: sha256:08885a6c0f172686187be8ba44aae0acba049c9b06fd0c52b336ce13b784f7a9
   url: oci://git.ow-ops.eu/towonel/charts/towonel-agent
