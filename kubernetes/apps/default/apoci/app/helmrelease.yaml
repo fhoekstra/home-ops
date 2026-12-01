@@ -17,7 +17,7 @@ spec:
           *app :
             image:
               repository: git.ow-ops.eu/ow-ops/apoci
-              tag: 0.0.57@sha256:99af34a259d0ee4c217919471e4a3b95e6874465dee97499292a956e20bbffcf
+              tag: 0.0.59@sha256:b217145bc9b982902d0750c4b7309a1c5873080e705f67f1e9a8aa5d5cf7950b
             env:
               APOCI_ACCOUNT_DOMAIN: kubes.cloud
               APOCI_DATA_DIR: /data
