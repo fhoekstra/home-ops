@@ -31,7 +31,7 @@ spec:
           *app :
             image:
               repository: git.sable.moe/sableclient/sable-next
-              tag: 26.11.5@sha256:0f45b3da9a357fced731c0ac853fc1007f5700516496b7f9e61fc487472f6cdb
+              tag: 26.11.6@sha256:3756480ab779e963d50333ff090b32928181439c033673a44ee1171ba9b0e7ac
               pullPolicy: IfNotPresent
 
             securityContext:
