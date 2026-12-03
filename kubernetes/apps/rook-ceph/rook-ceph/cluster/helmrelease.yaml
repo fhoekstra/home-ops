@@ -48,6 +48,16 @@ spec:
       # Cluster is fully migrated to AES256K keys (CVE-2025-30156): daemon keys rotated
       # (status.cephx: mon/mgr/osd/admin/exporter/crashCollector at keyGeneration 2).
 
+      # Keep: removing this block breaks the Helm upgrade (Helm 4 server-side apply
+      # emits `spec.security.cephx.daemon: null` for fields removed between releases,
+      # which the Rook CRD rejects). It is a no-op: rotation only triggers when
+      # keyGeneration exceeds the current status generation (2).
+      security:
+        cephx:
+          daemon:
+            keyRotationPolicy: KeyGeneration
+            keyGeneration: 2
+
       ### Required until CSI keys are rotated to AES256K (needs ceph-csi >= 3.17.2, now
       ### provided by ceph-csi-drivers 1.1.0) and node PVC mounts are drained/rehydrated,
       ### followed by security.cephx.allowedCiphers: [aes256k].
