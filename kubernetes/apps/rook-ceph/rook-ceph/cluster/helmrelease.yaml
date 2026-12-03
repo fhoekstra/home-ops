@@ -60,10 +60,6 @@ spec:
           AUTH_INSECURE_KEYS_CREATABLE:
             policy: mute
 
-      # Ceph 20.2.5: CephX service ticket verification hardening (second half of CVE-2025-30156)
-      cephImage:
-        tag: v20.2.5
-
       dashboard:
         enabled: true
         urlPrefix: /
