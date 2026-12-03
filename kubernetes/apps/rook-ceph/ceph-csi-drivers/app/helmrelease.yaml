@@ -19,7 +19,7 @@ spec:
       retries: 3
   values:
     # Rook-compatible values, see
-    # https://github.com/rook/rook/blob/v1.20.10/deploy/charts/ceph-csi-drivers/values.yaml
+    # https://github.com/rook/rook/blob/v1.21.3/deploy/charts/ceph-csi-drivers/values.yaml
     # The driver names must match the provisioner names used by Rook
     # (e.g. in StorageClasses and VolumeSnapshotClasses)
     operatorConfig:

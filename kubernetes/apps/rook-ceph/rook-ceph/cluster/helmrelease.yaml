@@ -45,19 +45,14 @@ spec:
     cephClusterSpec:
       #
 
-      ### NEEDED to resolve CVE-2025-30156 ###
-      security:
-        cephx:
-          daemon:
-            keyRotationPolicy: KeyGeneration
-            keyGeneration: 2 # must be greater than the current keyGeneration
-      ### NEEDED to resolve CVE-2025-30156 ###
+      # Cluster is fully migrated to AES256K keys (CVE-2025-30156): daemon keys rotated
+      # (status.cephx: mon/mgr/osd/admin/exporter/crashCollector at keyGeneration 2).
 
-      ### Required until all legacy keys can be rotated.
+      ### Required until CSI keys are rotated to AES256K (needs ceph-csi >= 3.17.2, now
+      ### provided by ceph-csi-drivers 1.1.0) and node PVC mounts are drained/rehydrated,
+      ### followed by security.cephx.allowedCiphers: [aes256k].
       healthCheck:
         muteHealthWarning:
-          AUTH_INSECURE_ROTATING_SERVICE_KEY_TYPE:
-            policy: mute
           AUTH_INSECURE_CLIENT_KEY_TYPE:
             policy: mute
           AUTH_INSECURE_KEYS_ALLOWED:
