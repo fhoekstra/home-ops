@@ -158,10 +158,10 @@ spec:
                   name: continuwuity
             resources:
               limits:
-                memory: 1.5Gi
+                memory: 2Gi
               requests:
                 cpu: 300m
-                memory: 1.5Gi
+                memory: 2Gi
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
