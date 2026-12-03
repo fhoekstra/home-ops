@@ -15,10 +15,10 @@ spec:
     retention.maxDiskUsagePercent: "80"
   resources:
     limits:
-      memory: 512Mi
+      memory: 1Gi
     requests:
-      cpu: 30m
-      memory: 512Mi
+      cpu: 100m
+      memory: 1Gi
   securityContext:
     fsGroup: 2000
     runAsNonRoot: true
