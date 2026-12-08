@@ -29,10 +29,8 @@ spec:
           OLDER_THAN: 2h
         database:
           DB_TYPE: postgres
-          HOST: pooler-rw.database.svc:5432
-          USER: forgejo
+          HOST: cluster-shared-rw.database.svc.cluster.local
           NAME: forgejo
-          PASSWORD: #TODO
         indexer:
           ISSUE_INDEXER_TYPE: bleve
           REPO_INDEXER_ENABLED: true
@@ -102,6 +100,16 @@ spec:
       # password key in app.ini, so environment-to-ini (envs win over
       # gitea.config) overrides them with the password embedded in the URL.
       additionalConfigFromEnvs:
+        - name: FORGEJO__DATABASE__PASSWD
+          valueFrom:
+            secretKeyRef:
+              name: forgejo-pg-secret
+              key: password
+        - name: FORGEJO__DATABASE__USER
+          valueFrom:
+            secretKeyRef:
+              name: forgejo-pg-secret
+              key: username
         - name: VALKEY_PASSWORD
           valueFrom:
             secretKeyRef:
