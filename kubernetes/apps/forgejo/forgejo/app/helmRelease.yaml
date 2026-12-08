@@ -69,7 +69,7 @@ spec:
           APP_DATA_PATH: /data/gitea
           ROOT_URL: https://git.kubes.cloud
           SSH_DOMAIN: git.kubes.cloud
-          SSH_PORT: &sshPort 7717
+          SSH_PORT: &sshPort 2222
           SSH_SERVER_HOST_KEYS: ssh/host_key
           START_SSH_SERVER: true
         service:
