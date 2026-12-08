@@ -64,7 +64,7 @@ spec:
           WIKI: never
           MERGES: pubkey
         security:
-          REVERSE_PROXY_TRUSTED_PROXIES: 10.20.0.0/16,fd00::/48
+          REVERSE_PROXY_TRUSTED_PROXIES: 10.96.0.0/16
         server:
           APP_DATA_PATH: /data/gitea
           ROOT_URL: https://git.kubes.cloud
