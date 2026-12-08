@@ -137,5 +137,11 @@
       matchManagers: ["github-actions"],
       addLabels: ["renovate/github-action"],
     },
+    {
+      description: "Use redhat versioning for madnuttah/unbound X.Y.Z-N tags",
+      matchDatasources: ["docker"],
+      matchPackageNames: ["/madnuttah/unbound/"],
+      versioning: "redhat",
+    },
   ],
 }
