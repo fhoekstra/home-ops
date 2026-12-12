@@ -59,7 +59,7 @@ releases:
   - name: envoy-gateway
     namespace: network
     chart: oci://mirror.gcr.io/envoyproxy/gateway-helm
-    version: 1.10.0
+    version: 1.10.1
     values:
       - ../apps/network/envoy-gateway/app/helm-values.yaml
     needs:
