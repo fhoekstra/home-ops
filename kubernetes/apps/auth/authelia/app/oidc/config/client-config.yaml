@@ -16,7 +16,7 @@ identity_providers:
         client_secret: |-
           {{- fileContent "/secrets/clients/continuwuity.client-secret-digest" | nindent 10 }}
         redirect_uris: ["https://m.kubes.cloud/_continuwuity/oidc/complete"]
-        scopes: [openid]
+        scopes: [openid, profile]
 
     claims_policies:
       gotosocial:
