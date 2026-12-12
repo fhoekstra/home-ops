@@ -8,8 +8,8 @@ spec:
   interval: 15m
   url: oci://ghcr.io/home-operations/charts/konflate
   ref:
-    tag: "0.7.0"
-    digest: sha256:ec517ccfb3232cea9c85a21ad01af0e055b3e42ab1f12d723693b0123e36595a
+    tag: "0.7.2"
+    digest: sha256:cc57d9dc0272428b99a14add1d70b77a3468732633359a2232cfd61efb555e68
 
   layerSelector:
     mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
