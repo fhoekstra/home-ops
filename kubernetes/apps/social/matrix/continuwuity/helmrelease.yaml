@@ -51,7 +51,7 @@ spec:
             restartPolicy: Always
             image:
               repository: mirror.gcr.io/madnuttah/unbound
-              tag: 1.26.2-0@sha256:e122f1fb49f2499d2932cee74bb998c60e6141844485cd54fa3c6ad31ce131cb
+              tag: 1.26.3-0@sha256:27e9eb7abeb377fd76b9175e6b14bf9b5f62addb0fbba6c91b29f0f8b5307319
             env:
               DISABLE_SET_PERMS: "true"
               HEALTHCHECK_PORT: "53"
