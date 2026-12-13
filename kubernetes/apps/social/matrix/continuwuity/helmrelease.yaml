@@ -139,9 +139,13 @@ spec:
               CONTINUWUITY_IP_LOOKUP_STRATEGY: "1" # Remove when IPv6 networking is added to my cluster
               CONTINUWUITY_DNS_TIMEOUT: "60" # Some home servers are on rather dynamic IPs which causes issues with old cache entries
               CONTINUWUITY_DNS_CACHE_ENTRIES: "0"
+              CONTINUWUITY_DNS_SERVERS: '["127.0.0.1"]'
 
               # Voice and video
               CONTINUWUITY_MATRIX_RTC__FOCI: '[{ type = "livekit", livekit_service_url = "https://livekit.kubes.cloud" }]'
+
+              # Experiments
+              CONTINUWUITY_EXPERIMENTS__MSC4560: "true"
 
               # Misc
               CONTINUWUITY_NEW_USER_DISPLAYNAME_SUFFIX: ""
@@ -151,8 +155,7 @@ spec:
               #   ["matrix.org"]
               # CONTINUWUITY_URL_PREVIEW_DOMAIN_EXPLICIT_DENYLIST: |
               #   ["matrix.org"]
-              CONTINUWUITY_QUERY_TRUSTED_KEY_SERVERS_FIRST: false # NOTE: this is because continuwuity only supports Synapse as trusted key servers
-              CONTINUWUITY_QUERY_TRUSTED_KEY_SERVERS_FIRST_ON_JOIN: false
+              CONTINUWUITY_TRUSTED_SERVERS: '["mortebrume.eu", "erwanleboucher.dev","bo0.tz","naktis.eu","hayden.moe","nyanyamachine.dev"]'
             envFrom:
               - secretRef:
                   name: continuwuity
