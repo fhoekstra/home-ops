@@ -10,6 +10,6 @@ spec:
     mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
     operation: copy
   ref:
-    tag: 5.4.2
-    digest: sha256:6dcf6e798f300048cfd079c1792d76ab39138629579a5236c24a11228c235310
+    tag: 5.4.4
+    digest: sha256:9e9b762427155b101b3a47016b165f43c365c470a55886b5bc2a6869e68074c9
   url: oci://ghcr.io/prometheus-community/charts/prometheus-adapter
