@@ -148,6 +148,7 @@ spec:
                     - "Cache-Control"
                   allowMethods:
                     - "POST"
+                    - "PUT"
                     - "GET"
                     - "OPTIONS"
                   allowOrigins:
