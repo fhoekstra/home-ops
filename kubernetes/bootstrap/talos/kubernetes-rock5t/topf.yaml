@@ -5,7 +5,6 @@ talosVersion: v1.13.10
 kubernetesVersion: v1.36.4
 
 clusterName: kubernetes-rock5t
-# TODO: adjust to the real VIP / API endpoint of this cluster
 clusterEndpoint: https://192.168.1.40:6443
 
 # Rock 5T Plus board overlay + ZFS and NFS server extensions, see
@@ -19,6 +18,5 @@ secretsPath: secrets.sops.yaml
 
 nodes:
   - host: talos-rock5t-1
-    # TODO: adjust IP
-    ip: 192.168.1.41
+    ip: 192.168.1.11
     role: control-plane
