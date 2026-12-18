@@ -92,7 +92,7 @@ spec:
         - name: kanidm
           adminGroup: admins@idm.mortebrume.eu
           autoDiscoverUrl: "https://auth.${CLUSTER_DOMAIN}"
-          existingSecret: forgejo-oidc-secret # TODO: key names?
+          existingSecret: forgejo-oidc-secret
           groupClaimName: groups
           provider: openidConnect
           scopes: profile email groups
