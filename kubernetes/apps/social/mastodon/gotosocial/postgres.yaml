@@ -20,6 +20,7 @@ spec:
   storage:
     size: 15Gi
     storageClass: local-hostpath
+  resourcesUpdateStrategy: inPlace
   resources:
     limits:
       memory: 256Mi
