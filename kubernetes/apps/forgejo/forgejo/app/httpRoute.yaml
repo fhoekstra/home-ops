@@ -44,4 +44,4 @@ spec:
           requestRedirect:
             statusCode: 301
             scheme: https
-            hostname: code.kubes.cloud
+            hostname: git.kubes.cloud
