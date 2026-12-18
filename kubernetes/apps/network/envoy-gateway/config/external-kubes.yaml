@@ -30,3 +30,17 @@ spec:
         certificateRefs:
           - kind: Secret
             name: ${CLUSTER_DOMAIN/./-}-production-tls
+    - name: ssh
+      protocol: TCP
+      port: 2222
+      allowedRoutes:
+        namespaces:
+          from: Selector
+          selector:
+            matchExpressions:
+              - key: kubernetes.io/metadata.name
+                operator: In
+                values: [forgejo]
+        kinds:
+          - group: gateway.networking.k8s.io
+            kind: TCPRoute
