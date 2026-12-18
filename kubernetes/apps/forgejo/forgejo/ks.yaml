@@ -10,15 +10,18 @@ spec:
   components:
     - ../../../../components/volsync/hot
     - ../../../../components/valkey
+    - ../../../../components/anubis
   dependsOn:
     - name: rook-ceph-cluster
+      namespace: flux-system
+    - name: cloudnative-pg-clusters
       namespace: flux-system
   interval: 1h
   path: ./kubernetes/apps/forgejo/forgejo/app
   postBuild:
     substitute:
       APP: forgejo
-      ANUBIS_TARGET: "http://forgejo-http.forgejo.svc:3000" # TODO: add Anubis
+      ANUBIS_TARGET: "http://forgejo-http.forgejo.svc:3000"
       VOLSYNC_CAPACITY: 20Gi
       NAMESPACE: forgejo
   prune: true
