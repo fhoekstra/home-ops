@@ -162,10 +162,10 @@ spec:
                   name: continuwuity
             resources:
               limits:
-                memory: 2Gi
+                memory: 3Gi
               requests:
-                cpu: 300m
-                memory: 2Gi
+                cpu: 400m
+                memory: 3Gi
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
