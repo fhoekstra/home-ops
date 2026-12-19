@@ -15,7 +15,7 @@ spec:
     - "*.${CLUSTER_DOMAIN}"
   privateKey:
     algorithm: ECDSA
-    size: 256
+    size: 384
     rotationPolicy: Always
   usages:
     - digital signature
