@@ -91,7 +91,7 @@ spec:
       oauth:
         - name: authelia
           adminGroup: "app_admin"
-          autoDiscoverUrl: "https://auth.${CLUSTER_DOMAIN}"
+          autoDiscoverUrl: "https://auth.${CLUSTER_DOMAIN}/.well-known/openid-configuration"
           existingSecret: forgejo-oidc-secret
           groupClaimName: groups
           provider: openidConnect
