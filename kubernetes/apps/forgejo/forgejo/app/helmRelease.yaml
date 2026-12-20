@@ -121,24 +121,13 @@ spec:
           value: "redis://:$(VALKEY_PASSWORD)@forgejo-valkey.forgejo.svc:6379/0?pool_size=100&idle_timeout=180s"
         - name: FORGEJO__session__PROVIDER_CONFIG
           value: "redis://:$(VALKEY_PASSWORD)@forgejo-valkey.forgejo.svc:6379/2?pool_size=100&idle_timeout=180s"
-    deployment:
-      env:
-        - name: PGSSLROOTCERT
-          value: /var/run/secrets/root-ca/ca.crt
-        - name: PGSSLCERT
-          value: /var/run/secrets/postgresql/tls.crt
-        - name: PGSSLKEY
-          value: /var/run/secrets/postgresql/tls.key
+    # deployment:
+    #   env:
+    # This is where PG cert stuff should go too
     extraContainerVolumeMounts:
       - name: host-key
         mountPath: /data/gitea/ssh/host_key
         subPath: host_key
-        readOnly: true
-      - name: postgres-forgejo
-        mountPath: /var/run/secrets/postgresql
-        readOnly: true
-      - name: root-ca
-        mountPath: /var/run/secrets/root-ca
         readOnly: true
       - name: signing-key
         mountPath: /data/signing
@@ -148,12 +137,6 @@ spec:
         mountPath: /data/gitea/ssh/host_key
         subPath: host_key
         readOnly: true
-      - name: postgres-forgejo
-        mountPath: /var/run/secrets/postgresql
-        readOnly: true
-      - name: root-ca
-        mountPath: /var/run/secrets/root-ca
-        readOnly: true
       - name: signing-key
         mountPath: /data/signing
         readOnly: true
@@ -162,23 +145,6 @@ spec:
         secret:
           defaultMode: 0400
           secretName: forgejo-host-key
-      - name: postgres-forgejo
-        csi:
-          driver: csi.cert-manager.io
-          readOnly: true
-          volumeAttributes:
-            csi.cert-manager.io/issuer-name: postgres-client-ca
-            csi.cert-manager.io/issuer-kind: ClusterIssuer
-            csi.cert-manager.io/key-algorithm: ECDSA
-            csi.cert-manager.io/key-size: "384"
-            csi.cert-manager.io/key-encoding: PKCS8
-            csi.cert-manager.io/key-usages: client auth
-            csi.cert-manager.io/common-name: forgejo
-            csi.cert-manager.io/dns-names: $${POD_NAME}.$${POD_NAMESPACE}.svc.cluster.local
-      - name: root-ca
-        secret:
-          defaultMode: 0440
-          secretName: root-ca
       - name: signing-key
         secret:
           defaultMode: 0400
