@@ -8,3 +8,4 @@ metadata:
 data:
   CLUSTER_DOMAIN: kubes.cloud
   PERSONAL_DOMAIN: freek.cloud
+  NFS_SERVER_IP_ADDRESS: 10.0.0.49 # dummy default for offline renders (konflate)
