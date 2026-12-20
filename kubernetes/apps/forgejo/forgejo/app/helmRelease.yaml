@@ -81,8 +81,8 @@ spec:
         session:
           PROVIDER: redis
           PROVIDER_CONFIG: redis://forgejo-valkey.forgejo.svc:6379/2?pool_size=100&idle_timeout=180s
-        ui:
-          DEFAULT_THEME: "gitdotgay-dark"
+        # ui:
+        #   DEFAULT_THEME: "gitdotgay-dark"  # Requires custom image
         ui.meta:
           AUTHOR: mortebrume
           DESCRIPTION: "code ~ brume"
@@ -150,10 +150,10 @@ spec:
           defaultMode: 0400
           secretName: forgejo-signing-key
     image:
+      registry: code.forgejo.org
+      repository: forgejo/forgejo
+      tag: "17.0.4" # -rootless is appended automatically
       rootless: true
-      registry: registry.mortebrume.eu
-      repository: forgejo-dotgay
-      tag: 17.0.4-rootless
     persistence:
       create: false
       claimName: forgejo
