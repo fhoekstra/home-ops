@@ -89,7 +89,7 @@ spec:
         webhook:
           ALLOWED_HOST_LIST: "*"
       oauth:
-        - name: c10y
+        - name: authelia
           adminGroup: "app_admin"
           autoDiscoverUrl: "https://auth.${CLUSTER_DOMAIN}"
           existingSecret: forgejo-oidc-secret
@@ -141,11 +141,11 @@ spec:
     extraVolumes:
       - name: host-key
         secret:
-          defaultMode: 0400
+          defaultMode: 0440
           secretName: forgejo-host-key
       - name: signing-key
         secret:
-          defaultMode: 0400
+          defaultMode: 0440
           secretName: forgejo-signing-key
     image:
       registry: code.forgejo.org
