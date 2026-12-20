@@ -8,15 +8,14 @@ shopt: [globstar]
 vars:
   KUBERNETES_DIR: "{{.ROOT_DIR}}/kubernetes"
   PRIVATE_DIR: "{{.ROOT_DIR}}/.private"
-  # Which Talos cluster to operate on; override with CLUSTER=<name>, e.g.
-  # `task talos:apply CLUSTER=kubernetes-rock5t`. One directory per cluster
-  # under kubernetes/bootstrap/talos/, named after its clusterName.
+  # CLUSTER determines which cluster, and thus which Talos dir and kubeconfig to use for the tasks
   CLUSTER: '{{.CLUSTER | default "kubernetes"}}'
   TALOS_DIR: "{{.ROOT_DIR}}/kubernetes/bootstrap/talos/{{.CLUSTER}}"
   TALOSCONFIG: "{{.TALOS_DIR}}/talosconfig"
+  KUBECONFIG: "{{.TALOS_DIR}}/kubeconfig"
 
 env:
-  KUBECONFIG: "{{.ROOT_DIR}}/kubeconfig"
+  KUBECONFIG: "{{.KUBECONFIG}}"
   SOPS_AGE_KEY_FILE: "{{.ROOT_DIR}}/age-pq.key"
   TALOSCONFIG: "{{.TALOSCONFIG}}"
 

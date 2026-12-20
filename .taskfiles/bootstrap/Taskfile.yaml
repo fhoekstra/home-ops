@@ -1,19 +1,18 @@
 ---
 # yaml-language-server: $schema=https://taskfile.dev/schema.json
-version: '3'
+version: "3"
 
 vars:
-  GITHUB_DEPLOY_KEY_FILE: '{{.KUBERNETES_DIR}}/bootstrap/flux/github-deploy-key.sops.yaml'
+  GITHUB_DEPLOY_KEY_FILE: "{{.KUBERNETES_DIR}}/bootstrap/flux/github-deploy-key.sops.yaml"
 
 tasks:
-
   talos:
-    desc: Bootstrap the Talos cluster
-    dir: '{{.TALOS_DIR}}'
+    desc: Bootstrap the selected Talos cluster [CLUSTER=<name>]
+    dir: "{{.TALOS_DIR}}"
     cmds:
       - '{{if eq .SECRETS_EXISTS "false"}}topf secrets --confirm=false{{end}}'
       - topf apply --auto-bootstrap --confirm=false
-      - until topf kubeconfig > {{.ROOT_DIR}}/kubeconfig; do sleep 10; done
+      - until topf kubeconfig > {{.KUBECONFIG}}; do sleep 10; done
       - topf talosconfig > {{.TALOSCONFIG}}
     vars:
       SECRETS_EXISTS:
@@ -25,7 +24,7 @@ tasks:
       - which topf sops
 
   apps:
-    desc: Bootstrap apps into the Talos cluster
+    desc: Bootstrap apps into the selected Talos cluster [CLUSTER=<name>]
     cmds:
       - until kubectl wait --for=condition=Ready=False nodes --all --timeout=600s; do sleep 10; done
       - kubectl create namespace flux-system --dry-run=client -o yaml | kubectl apply --server-side --filename -
