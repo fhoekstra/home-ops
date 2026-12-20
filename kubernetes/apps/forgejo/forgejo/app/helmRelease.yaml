@@ -56,7 +56,7 @@ spec:
           DEFAULT_MERGE_STYLE: squash
         repository.signing:
           FORMAT: ssh
-          SIGNING_KEY: /data/signing/ed25519.pub
+          SIGNING_KEY: /etc/forgejo-signing/ed25519.pub
           SIGNING_NAME: git.kubes.cloud Instance
           SIGNING_EMAIL: noreply@git.kubes.cloud
           INITIAL_COMMIT: pubkey
@@ -70,7 +70,7 @@ spec:
           ROOT_URL: https://git.kubes.cloud
           SSH_DOMAIN: git.kubes.cloud
           SSH_PORT: &sshPort 2222
-          SSH_SERVER_HOST_KEYS: ssh/host_key
+          SSH_SERVER_HOST_KEYS: /etc/forgejo-ssh/host_key
           START_SSH_SERVER: true
         service:
           ALLOW_ONLY_EXTERNAL_REGISTRATION: true
@@ -126,19 +126,17 @@ spec:
     # This is where PG cert stuff should go too
     extraContainerVolumeMounts:
       - name: host-key
-        mountPath: /data/gitea/ssh/host_key
-        subPath: host_key
+        mountPath: /etc/forgejo-ssh
         readOnly: true
       - name: signing-key
-        mountPath: /data/signing
+        mountPath: /etc/forgejo-signing
         readOnly: true
     extraInitVolumeMounts:
       - name: host-key
-        mountPath: /data/gitea/ssh/host_key
-        subPath: host_key
+        mountPath: /etc/forgejo-ssh
         readOnly: true
       - name: signing-key
-        mountPath: /data/signing
+        mountPath: /etc/forgejo-signing
         readOnly: true
     extraVolumes:
       - name: host-key
