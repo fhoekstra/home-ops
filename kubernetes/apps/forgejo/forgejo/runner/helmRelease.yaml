@@ -45,7 +45,7 @@ spec:
           runner:
             image:
               repository: data.forgejo.org/forgejo/runner
-              tag: 13.2.1
+              tag: 13.3.0@sha256:99467ac759767c1e47088d766dc452d70a64cd737b077e9a374cf97927c2f015
             command:
               - sh
               - -ec
