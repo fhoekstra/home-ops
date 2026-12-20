@@ -153,7 +153,7 @@ spec:
       rootless: true
       registry: registry.mortebrume.eu
       repository: forgejo-dotgay
-      tag: 17.0.1-rootless
+      tag: 17.0.4-rootless
     persistence:
       create: false
       claimName: forgejo
