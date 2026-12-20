@@ -89,8 +89,8 @@ spec:
         webhook:
           ALLOWED_HOST_LIST: "*"
       oauth:
-        - name: kanidm
-          adminGroup: admins@idm.mortebrume.eu
+        - name: c10y
+          adminGroup: "app_admin"
           autoDiscoverUrl: "https://auth.${CLUSTER_DOMAIN}"
           existingSecret: forgejo-oidc-secret
           groupClaimName: groups

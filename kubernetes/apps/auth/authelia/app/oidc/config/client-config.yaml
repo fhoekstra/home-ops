@@ -23,7 +23,7 @@ identity_providers:
         client_name: Forgejo at git.kubes.cloud (Git forge)
         client_secret: |-
           {{- fileContent "/secrets/clients/forgejo.client-secret-digest" | nindent 10 }}
-        redirect_uris: ["https://git.kubes.cloud/_forgejo/oidc/complete"]
+        redirect_uris: ["https://git.kubes.cloud/user/oauth2/c10y/callback"]
         scopes: ["openid", "profile", "email", "groups"]
 
     claims_policies:
