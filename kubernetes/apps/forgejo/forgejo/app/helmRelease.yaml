@@ -1,0 +1,168 @@
+---
+# yaml-language-server: $schema=https://schemas.mortebrume.eu/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: forgejo
+spec:
+  chartRef:
+    kind: OCIRepository
+    name: forgejo
+  dependsOn:
+    - name: "${APP}-valkey"
+  interval: 1h
+  values:
+    gitea:
+      admin:
+        username: ""
+      config:
+        APP_NAME: "Git on Kubes Cloud"
+        APP_SLOGAN: ""
+        cache:
+          ENABLED: true
+          ADAPTER: redis
+          HOST: redis://forgejo-valkey.forgejo.svc:6379/1?pool_size=100&idle_timeout=180s
+        cron.archive_cleanup:
+          ENABLED: true
+          RUN_AT_START: true
+          SCHEDULE: "@every 1h"
+          OLDER_THAN: 2h
+        database:
+          DB_TYPE: postgres
+          HOST: cluster-shared-rw.database.svc.cluster.local
+          NAME: forgejo
+        indexer:
+          ISSUE_INDEXER_TYPE: bleve
+          REPO_INDEXER_ENABLED: true
+        lfs:
+          PATH: /data/git/lfs
+        mailer:
+          ENABLED: false
+        openid:
+          ENABLE_OPENID_SIGNIN: false
+          ENABLE_OPENID_SIGNUP: false
+        queue:
+          TYPE: redis
+          CONN_STR: redis://forgejo-valkey.forgejo.svc:6379/0?pool_size=100&idle_timeout=180s
+        repository:
+          DEFAULT_REPO_UNITS: repo.code,repo.releases,repo.pulls,repo.actions
+          DISABLED_REPO_UNITS: repo.ext_wiki,repo.ext_issues
+          DISABLE_DOWNLOAD_SOURCE_ARCHIVES: true
+          ENABLE_PUSH_CREATE_USER: true
+          GO_GET_CLONE_URL_PROTOCOL: ssh
+          ROOT: /data/git/repositories
+        repository.pull-request:
+          DEFAULT_DELETE_BRANCH_AFTER_MERGE: true
+          DEFAULT_MERGE_STYLE: squash
+        repository.signing:
+          FORMAT: ssh
+          SIGNING_KEY: /data/signing/ed25519.pub
+          SIGNING_NAME: git.kubes.cloud Instance
+          SIGNING_EMAIL: noreply@git.kubes.cloud
+          INITIAL_COMMIT: pubkey
+          CRUD_ACTIONS: pubkey, parentsigned
+          WIKI: never
+          MERGES: pubkey
+        security:
+          REVERSE_PROXY_TRUSTED_PROXIES: 10.69.0.0/16 # Pod subnet
+        server:
+          APP_DATA_PATH: /data/gitea
+          ROOT_URL: https://git.kubes.cloud
+          SSH_DOMAIN: git.kubes.cloud
+          SSH_PORT: &sshPort 2222
+          SSH_SERVER_HOST_KEYS: ssh/host_key
+          START_SSH_SERVER: true
+        service:
+          ALLOW_ONLY_EXTERNAL_REGISTRATION: true
+          DEFAULT_ENABLE_TIMETRACKING: false
+          ENABLE_INTERNAL_SIGNIN: false
+          ENABLE_PASSWORD_SIGNIN_FORM: false
+          SHOW_REGISTRATION_BUTTON: false
+        session:
+          PROVIDER: redis
+          PROVIDER_CONFIG: redis://forgejo-valkey.forgejo.svc:6379/2?pool_size=100&idle_timeout=180s
+        ui:
+          DEFAULT_THEME: "gitdotgay-dark"
+        ui.meta:
+          AUTHOR: mortebrume
+          DESCRIPTION: "code ~ brume"
+        webhook:
+          ALLOWED_HOST_LIST: "*"
+      oauth:
+        - name: c10y
+          adminGroup: "app_admin"
+          autoDiscoverUrl: "https://auth.${CLUSTER_DOMAIN}"
+          existingSecret: forgejo-oidc-secret
+          groupClaimName: groups
+          provider: openidConnect
+          scopes: profile email groups
+      # The cache/queue/session connection strings above have no separate
+      # password key in app.ini, so environment-to-ini (envs win over
+      # gitea.config) overrides them with the password embedded in the URL.
+      additionalConfigFromEnvs:
+        - name: FORGEJO__DATABASE__PASSWD
+          valueFrom:
+            secretKeyRef:
+              name: forgejo-pg-secret
+              key: password
+        - name: FORGEJO__DATABASE__USER
+          valueFrom:
+            secretKeyRef:
+              name: forgejo-pg-secret
+              key: username
+        - name: VALKEY_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: forgejo-valkey
+              key: password
+        - name: FORGEJO__cache__HOST
+          value: "redis://:$(VALKEY_PASSWORD)@forgejo-valkey.forgejo.svc:6379/1?pool_size=100&idle_timeout=180s"
+        - name: FORGEJO__queue__CONN_STR
+          value: "redis://:$(VALKEY_PASSWORD)@forgejo-valkey.forgejo.svc:6379/0?pool_size=100&idle_timeout=180s"
+        - name: FORGEJO__session__PROVIDER_CONFIG
+          value: "redis://:$(VALKEY_PASSWORD)@forgejo-valkey.forgejo.svc:6379/2?pool_size=100&idle_timeout=180s"
+    # deployment:
+    #   env:
+    # This is where PG cert stuff should go too
+    extraContainerVolumeMounts:
+      - name: host-key
+        mountPath: /data/gitea/ssh/host_key
+        subPath: host_key
+        readOnly: true
+      - name: signing-key
+        mountPath: /data/signing
+        readOnly: true
+    extraInitVolumeMounts:
+      - name: host-key
+        mountPath: /data/gitea/ssh/host_key
+        subPath: host_key
+        readOnly: true
+      - name: signing-key
+        mountPath: /data/signing
+        readOnly: true
+    extraVolumes:
+      - name: host-key
+        secret:
+          defaultMode: 0400
+          secretName: forgejo-host-key
+      - name: signing-key
+        secret:
+          defaultMode: 0400
+          secretName: forgejo-signing-key
+    image:
+      rootless: true
+      registry: registry.mortebrume.eu
+      repository: forgejo-dotgay
+      tag: 17.0.4-rootless
+    persistence:
+      create: false
+      claimName: forgejo
+    service:
+      ssh:
+        port: *sshPort
+    tcpRoute:
+      enabled: true
+      parentRefs:
+        - name: envoy-external
+          namespace: network
+          sectionName: ssh
