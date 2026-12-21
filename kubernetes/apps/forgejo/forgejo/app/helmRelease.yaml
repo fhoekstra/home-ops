@@ -81,15 +81,16 @@ spec:
         session:
           PROVIDER: redis
           PROVIDER_CONFIG: redis://forgejo-valkey.forgejo.svc:6379/2?pool_size=100&idle_timeout=180s
-        # ui:
+        ui:
+          DEFAULT_THEME: "system"
         #   DEFAULT_THEME: "gitdotgay-dark"  # Requires custom image
         ui.meta:
-          AUTHOR: mortebrume
-          DESCRIPTION: "code ~ brume"
+          AUTHOR: fhoekstra
+          DESCRIPTION: "the hub for Git at kubes.cloud"
         webhook:
           ALLOWED_HOST_LIST: "*"
       oauth:
-        - name: authelia
+        - name: auth.kubes.cloud
           adminGroup: "app_admin"
           autoDiscoverUrl: "https://auth.${CLUSTER_DOMAIN}/.well-known/openid-configuration"
           existingSecret: forgejo-oidc-secret
