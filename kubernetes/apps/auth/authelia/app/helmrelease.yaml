@@ -119,6 +119,20 @@ spec:
           - name: envoy-internal
             namespace: network
         rules:
+          # Allow apps without user-agent access to OIDC endpoints without Anubis
+          - matches:
+              - path:
+                  type: PathPrefix
+                  value: /api/oidc
+              - path:
+                  type: PathPrefix
+                  value: /.well-known/openid-configuration
+              - path:
+                  type: PathPrefix
+                  value: /jwks.json
+            backendRefs:
+              - name: authelia
+                port: 8080
           - backendRefs:
               - name: authelia-anubis
                 port: 8080

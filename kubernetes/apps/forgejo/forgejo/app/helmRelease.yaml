@@ -56,7 +56,7 @@ spec:
           DEFAULT_MERGE_STYLE: squash
         repository.signing:
           FORMAT: ssh
-          SIGNING_KEY: /data/signing/ed25519.pub
+          SIGNING_KEY: /etc/forgejo-signing/ed25519.pub
           SIGNING_NAME: git.kubes.cloud Instance
           SIGNING_EMAIL: noreply@git.kubes.cloud
           INITIAL_COMMIT: pubkey
@@ -70,7 +70,7 @@ spec:
           ROOT_URL: https://git.kubes.cloud
           SSH_DOMAIN: git.kubes.cloud
           SSH_PORT: &sshPort 2222
-          SSH_SERVER_HOST_KEYS: ssh/host_key
+          SSH_SERVER_HOST_KEYS: /etc/forgejo-ssh/host_key
           START_SSH_SERVER: true
         service:
           ALLOW_ONLY_EXTERNAL_REGISTRATION: true
@@ -82,16 +82,17 @@ spec:
           PROVIDER: redis
           PROVIDER_CONFIG: redis://forgejo-valkey.forgejo.svc:6379/2?pool_size=100&idle_timeout=180s
         ui:
-          DEFAULT_THEME: "gitdotgay-dark"
+          DEFAULT_THEME: "system"
+        #   DEFAULT_THEME: "gitdotgay-dark"  # Requires custom image
         ui.meta:
-          AUTHOR: mortebrume
-          DESCRIPTION: "code ~ brume"
+          AUTHOR: fhoekstra
+          DESCRIPTION: "the hub for Git at kubes.cloud"
         webhook:
           ALLOWED_HOST_LIST: "*"
       oauth:
-        - name: c10y
+        - name: auth.kubes.cloud
           adminGroup: "app_admin"
-          autoDiscoverUrl: "https://auth.${CLUSTER_DOMAIN}"
+          autoDiscoverUrl: "https://auth.${CLUSTER_DOMAIN}/.well-known/openid-configuration"
           existingSecret: forgejo-oidc-secret
           groupClaimName: groups
           provider: openidConnect
@@ -126,34 +127,32 @@ spec:
     # This is where PG cert stuff should go too
     extraContainerVolumeMounts:
       - name: host-key
-        mountPath: /data/gitea/ssh/host_key
-        subPath: host_key
+        mountPath: /etc/forgejo-ssh
         readOnly: true
       - name: signing-key
-        mountPath: /data/signing
+        mountPath: /etc/forgejo-signing
         readOnly: true
     extraInitVolumeMounts:
       - name: host-key
-        mountPath: /data/gitea/ssh/host_key
-        subPath: host_key
+        mountPath: /etc/forgejo-ssh
         readOnly: true
       - name: signing-key
-        mountPath: /data/signing
+        mountPath: /etc/forgejo-signing
         readOnly: true
     extraVolumes:
       - name: host-key
         secret:
-          defaultMode: 0400
+          defaultMode: 0440
           secretName: forgejo-host-key
       - name: signing-key
         secret:
-          defaultMode: 0400
+          defaultMode: 0440
           secretName: forgejo-signing-key
     image:
+      registry: code.forgejo.org
+      repository: forgejo/forgejo
+      tag: "17.0.4" # -rootless is appended automatically
       rootless: true
-      registry: registry.mortebrume.eu
-      repository: forgejo-dotgay
-      tag: 17.0.4-rootless
     persistence:
       create: false
       claimName: forgejo
