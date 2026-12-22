@@ -51,7 +51,7 @@ spec:
           valkey:
             image:
               repository: ghcr.io/valkey-io/valkey
-              tag: 9.1.3@sha256:3add1a336a920ea54770a001ab6feb3da5fceea96a40373a3a2cd469b815f0b7
+              tag: 9.1.5@sha256:9ab374a75bc29ec827307db7fb922365ce1e0af211366a886cbf4cc1aa74d93b
             command: ["valkey-server"]
             # The password comes from the app-provided basic-auth Secret (see
             # README.md) and is injected as a CLI flag.
