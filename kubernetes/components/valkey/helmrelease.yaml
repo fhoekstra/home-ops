@@ -102,7 +102,7 @@ spec:
           exporter:
             image:
               repository: ghcr.io/oliver006/redis_exporter
-              tag: v1.97.0@sha256:f5f903fbe77571d455ede0453b084d6840bc62fc105efac001034421cab83b99
+              tag: v1.100.0@sha256:726d1dfe7f19aba7118541081a4991e367f6e6fda012756ab3cea3a3a9852ea9
             env:
               REDIS_ADDR: redis://localhost:6379
               REDIS_PASSWORD:
