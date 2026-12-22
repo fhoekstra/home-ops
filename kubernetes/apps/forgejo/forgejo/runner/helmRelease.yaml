@@ -28,7 +28,7 @@ spec:
           k8s-plugin:
             image:
               repository: registry.erwanleboucher.dev/eleboucher/runner-k8s-plugin
-              tag: 13.2.1
+              tag: 13.2.3@sha256:9ea0acc43f34fa12514ba2ec5f110a1386bcf7cf8fd081dd3b2294e195518e24
             args:
               - --listen
               - unix:///plugin/forgejo-runner-k8s.sock
