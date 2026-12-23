@@ -146,7 +146,7 @@ spec:
           secretName: forgejo-host-key
       - name: signing-key
         secret:
-          defaultMode: 0440
+          defaultMode: 0400
           secretName: forgejo-signing-key
     image:
       registry: code.forgejo.org
@@ -165,3 +165,14 @@ spec:
         - name: envoy-external
           namespace: network
           sectionName: ssh
+  postRenderers:
+    - kustomize:
+        patches:
+          - patch: |
+              apiVersion: apps/v1
+              kind: Deployment
+              metadata:
+                name: forgejo
+                namespace: forgejo
+                annotations:
+                  reloader.stakater.com/auto: "true"
