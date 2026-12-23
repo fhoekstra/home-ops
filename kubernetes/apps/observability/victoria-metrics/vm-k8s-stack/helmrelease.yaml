@@ -85,6 +85,9 @@ spec:
       rules:
         KubeHpaMaxedOut:
           enabled: false
+      groups:
+        kube-scheduler.rules: # Disabled because of flapping RecordingRulesNoData alert on kube-scheduler
+          enabled: false
 
     alertmanager:
       enabled: true
