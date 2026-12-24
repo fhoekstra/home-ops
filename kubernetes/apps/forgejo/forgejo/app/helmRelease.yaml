@@ -82,7 +82,7 @@ spec:
           PROVIDER: redis
           PROVIDER_CONFIG: redis://forgejo-valkey.forgejo.svc:6379/2?pool_size=100&idle_timeout=180s
         ui:
-          DEFAULT_THEME: "system"
+          DEFAULT_THEME: "forgejo-dark"
         #   DEFAULT_THEME: "gitdotgay-dark"  # Requires custom image
         ui.meta:
           AUTHOR: fhoekstra
