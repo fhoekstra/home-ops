@@ -87,8 +87,6 @@ spec:
           route:
             app:
               hostnames: ["guide.${CLUSTER_DOMAIN}"]
-              annotations:
-                external-dns.kubernetes.io/target: "external.${CLUSTER_DOMAIN}"
               parentRefs:
                 - name: envoy-external
                   namespace: network

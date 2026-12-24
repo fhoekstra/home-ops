@@ -147,7 +147,6 @@ spec:
       #   externalTrafficPolicy: Local
       #   annotations:
       #     external-dns.kubernetes.io/hostname: sftp.${}
-      #     # external-dns.kubernetes.io/target: "${SECRET_GATEWAY}"
       #   ports:
       #     sftp:
       #       port: 22
