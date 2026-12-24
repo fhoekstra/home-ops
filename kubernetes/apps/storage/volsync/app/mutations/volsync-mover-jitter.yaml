@@ -22,10 +22,13 @@ spec:
         operations: ["CREATE", "UPDATE"]
         resources: ["jobs"]
   matchConditions:
-    - name: has-name
+    - name: volsync-source-job
       expression: object.metadata.name.startsWith("volsync-src-")
-    - name: has-labels
-      expression: object.metadata.labels["app.kubernetes.io/created-by"] == "volsync"
+    - name: created-by-volsync
+      expression: >-
+        has(object.metadata.labels) &&
+        "app.kubernetes.io/created-by" in object.metadata.labels &&
+        object.metadata.labels["app.kubernetes.io/created-by"] == "volsync"
   failurePolicy: Fail
   reinvocationPolicy: IfNeeded
   mutations:
