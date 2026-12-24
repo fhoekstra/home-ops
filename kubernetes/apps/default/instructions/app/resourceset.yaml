@@ -42,7 +42,7 @@ spec:
               containers:
                 instructions:
                   image:
-                    repository: ghcr.io/fhoekstra/instructions-site
+                    repository: registry.kubes.cloud/fhoekstra/instructions-site
                     tag: "<< inputs.instructions_site.tag >>@<< inputs.instructions_site.digest >>"
                   probes:
                     liveness: &probes

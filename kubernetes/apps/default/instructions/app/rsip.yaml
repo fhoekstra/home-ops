@@ -8,7 +8,7 @@ metadata:
     fluxcd.controlplane.io/reconcileEvery: "5m"
 spec:
   type: OCIArtifactTag
-  url: oci://ghcr.io/fhoekstra/instructions-site
+  url: oci://registry.kubes.cloud/fhoekstra/instructions-site
   filter:
     includeTag: "latest"
     limit: 1

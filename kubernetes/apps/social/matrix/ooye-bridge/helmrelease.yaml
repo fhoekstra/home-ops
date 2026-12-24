@@ -27,8 +27,8 @@ spec:
         containers:
           *app :
             image:
-              repository: ghcr.io/fhoekstra/out-of-your-element
-              tag: v3.7-fix-2
+              repository: registry.kubes.cloud/fhoekstra/out-of-your-element
+              tag: v3.8.3
             env:
               OOYE_DATADIR: /data
             resources:
