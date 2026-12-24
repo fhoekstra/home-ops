@@ -1,0 +1,34 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/renovate-operator.mogenius.com/renovatejob_v1alpha1.json
+apiVersion: renovate-operator.mogenius.com/v1alpha1
+kind: RenovateJob
+metadata:
+  name: containers
+spec:
+  provider:
+    name: forgejo
+    endpoint: https://git.kubes.cloud/api/v1
+  discoveryFilters:
+    - fhoekstra/containers
+  image: ghcr.io/renovatebot/renovate:45.44.5
+  parallelism: 3
+  schedule: "30 * * * *"
+  secretRef: renovate-secret
+  access:
+    adminGroups:
+      - app_admin
+  webhook:
+    enabled: true
+    authentication:
+      enabled: true
+      secretRef:
+        name: renovate-webhook-token
+        key: token
+    sync:
+      enabled: true
+  resources:
+    requests:
+      cpu: 500m
+      memory: 128Mi
+    limits:
+      cpu: "2"

@@ -17,3 +17,4 @@ patches:
   - path: ./clients/gotosocial.sops.yaml
   - path: ./clients/continuwuity.sops.yaml
   - path: ./clients/forgejo.sops.yaml
+  - path: ./clients/renovate-operator.sops.yaml

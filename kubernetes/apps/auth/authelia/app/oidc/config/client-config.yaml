@@ -26,6 +26,17 @@ identity_providers:
         redirect_uris: ["https://git.kubes.cloud/user/oauth2/auth.kubes.cloud/callback"]
         scopes: ["openid", "profile", "email", "groups"]
 
+      - client_id: |-
+          {{- fileContent "/secrets/clients/renovate-operator.client-id" | nindent 10 }}
+        client_name: Renovate Operator at kubes.cloud (Renovate bot)
+        client_secret: |-
+          {{- fileContent "/secrets/clients/renovate-operator.client-secret-digest" | nindent 10 }}
+        redirect_uris: ["https://renovate.kubes.cloud/auth/callback"]
+        scopes: [openid, profile, groups, email]
+        claims_policy: renovate_operator
+
     claims_policies:
       gotosocial:
+        id_token: ["preferred_username", "email", "email_verified", "groups"]
+      renovate_operator:
         id_token: ["preferred_username", "email", "email_verified", "groups"]
