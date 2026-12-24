@@ -75,7 +75,8 @@ spec:
         service:
           ALLOW_ONLY_EXTERNAL_REGISTRATION: true
           DEFAULT_ENABLE_TIMETRACKING: false
-          ENABLE_INTERNAL_SIGNIN: false
+          ENABLE_INTERNAL_SIGNIN: true # Temporarily to access kubelet local account
+          ENABLE_BASIC_AUTHENTICATION: true # Temporarily to access kubelet local account
           ENABLE_PASSWORD_SIGNIN_FORM: false
           SHOW_REGISTRATION_BUTTON: false
         session:
