@@ -1,0 +1,129 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: renovate-operator
+spec:
+  interval: 30m
+  chartRef:
+    kind: OCIRepository
+    name: renovate-operator
+  install:
+    remediation:
+      retries: -1
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+  values:
+    # Values documentation: https://github.com/mogenius/renovate-operator/tree/main/charts/renovate-operator
+    # Default values file: https://raw.githubusercontent.com/mogenius/renovate-operator/main/charts/renovate-operator/values.yaml
+    fullnameOverride: renovate-operator
+
+    auth:
+      oidc:
+        enabled: true
+        issuerUrl: https://auth.${CLUSTER_DOMAIN}
+        clientId: MwIr_BymcHD4WHyUKUyiquvX~LR.9b2~6zjPDDNma_QfQZUoLZ8lUk~PVICWZWW.8nLb-d.Z
+        existingSecret: renovate-operator-oidc
+        secretKey: client-secret
+        sessionSecretKey: session-secret
+        redirectUrl: https://renovate.${CLUSTER_DOMAIN}/auth/callback
+        additionalScopes:
+          - groups
+
+    authorization:
+      defaults:
+        adminGroups:
+          - app_admin
+
+    config:
+      defaultJobActiveDeadlineSeconds: 1800
+      forwardCacheToJobs: true
+
+    route:
+      enabled: true
+      hostnames:
+        - renovate.${CLUSTER_DOMAIN}
+      parentRefs:
+        - name: envoy-internal
+          namespace: network
+          sectionName: https
+
+    webhook:
+      enabled: true
+      route:
+        enabled: true
+        hostnames:
+          - renovate-webhook.${CLUSTER_DOMAIN}
+        parentRefs:
+          - name: envoy-external
+            namespace: network
+            sectionName: https
+          - name: envoy-internal
+            namespace: network
+            sectionName: https
+
+    policy:
+      enabled: true
+      allowedHosts:
+        - git.kubes.cloud
+
+    valkey:
+      enabled: true
+      podAnnotations:
+        reloader.stakater.com/auto: "true"
+      auth:
+        enabled: true
+        usersExistingSecret: renovate-operator-valkey
+        aclUsers:
+          default:
+            passwordKey: default-password
+            permissions: "~* &* +@all"
+      persistence:
+        enabled: true
+        size: 16Gi
+      deploymentStrategy: Recreate
+      metrics:
+        enabled: true
+        serviceMonitor:
+          enabled: true
+      resources:
+        requests:
+          cpu: 10m
+          memory: 64Mi
+        limits:
+          memory: 256Mi
+
+    metrics:
+      enabled: true
+      serviceMonitor:
+        enabled: true
+      dashboard:
+        enabled: true
+        grafanaDashboard:
+          allowCrossNamespaceImport: true
+
+    deployment:
+      annotations:
+        reloader.stakater.com/auto: "true"
+
+    resources:
+      requests:
+        cpu: 10m
+        memory: 64Mi
+      limits:
+        memory: 512Mi
+
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              kind: GrafanaDashboard
+              name: renovate-operator-dashboard
+            patch: |-
+              - op: replace
+                path: /spec/instanceSelector/matchLabels
+                value:
+                  dashboards: grafana
