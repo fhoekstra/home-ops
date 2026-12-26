@@ -22,7 +22,7 @@ spec:
                 defaultMode: 0755
           containers:
             - name: cold-snapshot-restart-controller-${APP}
-              image: registry.kubes.cloud/fhoekstra/kubectl-shell:v1.37.4
+              image: registry.kubes.cloud/fhoekstra/kubectl-shell:v1.38.0@sha256:0ec3ebd534da0384a80621f6e2b8b584783c0a353e339a1ad9a3cf5fdfa218ab
               env:
                 - name: NAMESPACE
                   valueFrom:
@@ -60,7 +60,7 @@ spec:
                 defaultMode: 0755
           containers:
             - name: cold-snapshot-restart-controller-${APP}
-              image: registry.kubes.cloud/fhoekstra/kubectl-shell:v1.37.4
+              image: registry.kubes.cloud/fhoekstra/kubectl-shell:v1.38.0@sha256:0ec3ebd534da0384a80621f6e2b8b584783c0a353e339a1ad9a3cf5fdfa218ab
               env:
                 - name: NAMESPACE
                   valueFrom:
