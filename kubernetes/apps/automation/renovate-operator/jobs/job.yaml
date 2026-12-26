@@ -10,7 +10,7 @@ spec:
     endpoint: https://git.kubes.cloud/api/v1
   discoveryFilters:
     - fhoekstra/containers
-  image: ghcr.io/renovatebot/renovate:45.44.5
+  image: ghcr.io/renovatebot/renovate:45.55.0@sha256:04203d0da3ab0e6c4d8aad6790275f18a934d1569d7194ede403192509b92756
   parallelism: 3
   schedule: "30 * * * *"
   secretRef: renovate-secret
