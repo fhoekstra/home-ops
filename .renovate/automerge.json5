@@ -50,6 +50,7 @@
         "/grafana/grafana/",
         "/getmeili/meilisearch/",
         "/cloudnative-pg/charts/plugin-barman-cloud/",
+        "/code.forgejo.org/forgejo/forgejo",
       ],
       matchUpdateTypes: ["patch"],
       automerge: true,
