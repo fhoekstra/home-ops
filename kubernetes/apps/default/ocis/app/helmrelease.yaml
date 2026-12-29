@@ -29,7 +29,7 @@ spec:
           init-config:
             image:
               repository: mirror.gcr.io/owncloud/ocis
-              tag: 8.2.4@sha256:18142e94959e76244301b8705bdffbbd1830a6cc8e605dc6fc560bd45bb80b2e
+              tag: 9.0.0@sha256:0a0b1bb4967e560a1298c74e73ee87bc07ca7faffc6ff9327ca0442f74526b71
             command:
               - /bin/sh
               - -c
@@ -43,7 +43,7 @@ spec:
           *app :
             image:
               repository: mirror.gcr.io/owncloud/ocis
-              tag: 8.2.4@sha256:18142e94959e76244301b8705bdffbbd1830a6cc8e605dc6fc560bd45bb80b2e
+              tag: 9.0.0@sha256:0a0b1bb4967e560a1298c74e73ee87bc07ca7faffc6ff9327ca0442f74526b71
             env:
               # DEMO_USERS: true
               # IDM_CREATE_DEMO_USERS: true
