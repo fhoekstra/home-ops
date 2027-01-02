@@ -151,8 +151,12 @@ spec:
     image:
       registry: code.forgejo.org
       repository: forgejo/forgejo
-      # renovate: datasource=docker depName=code.forgejo.org/forgejo/forgejo extractVersion=^(?<version>.+)-rootless$
-      tag: "17.0.5" # -rootless is appended automatically
+      # Keep -rootless in the tag so the digest below is the digest of the
+      # rootless image; the chart does not append the suffix again when the
+      # tag already ends in it. Renovate rewrites tag and digest together.
+      # renovate: datasource=docker depName=code.forgejo.org/forgejo/forgejo extractVersion=^(?<version>\d+\.\d+\.\d+-rootless)$
+      tag: 17.0.5-rootless
+      digest: sha256:721c0b67b67233cb5055ecd9203867aeb96a55d6a40b9011636649ee709ca9c9
       rootless: true
     persistence:
       create: false

@@ -21,14 +21,15 @@
     },
     {
       customType: "regex",
-      description: "Process annotated docker images whose Helm chart appends a tag suffix (forgejo `-rootless`)",
+      description: "Process annotated docker images with a separate digest field (forgejo `-rootless`)",
       managerFilePatterns: ["/(^|/)kubernetes/.+\\.ya?ml(?:\\.j2)?$/"],
       matchStrings: [
-        "datasource=docker depName=(?<depName>\\S+) extractVersion=(?<extractVersion>\\S+)\\n\\s+tag:\\s*[\"']?(?<currentValue>[^\"'\\s]+)",
+        "datasource=docker depName=(?<depName>\\S+) extractVersion=(?<extractVersion>\\S+)\\n(?<indentation>[ \\t]*)tag:[ \\t]*(?<currentValue>[^\"'\\s]+)[^\\n]*\\n[ \\t]*digest:[ \\t]*(?<currentDigest>sha256:[a-f0-9]+)",
       ],
       datasourceTemplate: "docker",
       versioningTemplate: "docker",
       extractVersionTemplate: "{{{extractVersion}}}",
+      autoReplaceStringTemplate: "datasource=docker depName={{{depName}}} extractVersion={{{extractVersion}}}\n{{{indentation}}}tag: {{{newValue}}}\n{{{indentation}}}digest: {{#if newDigest}}{{{newDigest}}}{{else}}{{{currentDigest}}}{{/if}}",
     },
   ],
 }
