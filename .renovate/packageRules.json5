@@ -143,5 +143,18 @@
       matchPackageNames: ["/madnuttah/unbound/"],
       versioning: "redhat",
     },
+    {
+      description: "Forgejo image is managed by the annotated custom manager (chart appends -rootless)",
+      matchManagers: ["helm-values", "flux"],
+      matchDatasources: ["docker"],
+      matchDepNames: ["code.forgejo.org/forgejo/forgejo"],
+      enabled: false,
+    },
+    {
+      description: "Forgejo image: digest pinning into the tag breaks the reference the chart renders",
+      matchDatasources: ["docker"],
+      matchDepNames: ["code.forgejo.org/forgejo/forgejo"],
+      pinDigests: false,
+    },
   ],
 }

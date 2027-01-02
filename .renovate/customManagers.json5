@@ -19,5 +19,16 @@
       datasourceTemplate: "docker",
       versioningTemplate: "redhat",
     },
+    {
+      customType: "regex",
+      description: "Process annotated docker images whose Helm chart appends a tag suffix (forgejo `-rootless`)",
+      managerFilePatterns: ["/(^|/)kubernetes/.+\\.ya?ml(?:\\.j2)?$/"],
+      matchStrings: [
+        "datasource=docker depName=(?<depName>\\S+) extractVersion=(?<extractVersion>\\S+)\\n\\s+tag:\\s*[\"']?(?<currentValue>[^\"'\\s]+)",
+      ],
+      datasourceTemplate: "docker",
+      versioningTemplate: "docker",
+      extractVersionTemplate: "{{{extractVersion}}}",
+    },
   ],
 }

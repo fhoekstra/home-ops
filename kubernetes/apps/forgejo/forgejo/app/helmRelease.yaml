@@ -151,6 +151,7 @@ spec:
     image:
       registry: code.forgejo.org
       repository: forgejo/forgejo
+      # renovate: datasource=docker depName=code.forgejo.org/forgejo/forgejo extractVersion=^(?<version>.+)-rootless$
       tag: "17.0.5" # -rootless is appended automatically
       rootless: true
     persistence:
