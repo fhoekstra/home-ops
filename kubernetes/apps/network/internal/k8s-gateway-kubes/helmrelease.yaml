@@ -16,6 +16,8 @@ spec:
     remediation:
       retries: 3
   values:
+    image:
+      repository: codefloe.com/k8s-gateway/k8s_gateway
     fullnameOverride: *app
     serviceType: LoadBalancer
     servers:
